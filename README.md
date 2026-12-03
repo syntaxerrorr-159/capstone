@@ -1,36 +1,59 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+
+# TradeBridge
+
+A B2B Wholesale Marketplace & Automated Document Verification System built with Flask.
 
 ## Getting Started
 
-First, run the development server:
+First, set up your Python virtual environment and install the required dependencies:
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+python -m venv venv
+# Windows: venv\Scripts\activate
+# macOS/Linux: source venv/bin/activate
+
+pip install -r requirements.txt
+
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Next, configure your environment variables by copying the example file:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+# Windows: copy .env.example .env
+# macOS/Linux: cp .env.example .env
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```
 
-## Learn More
+### Prerequisites
 
-To learn more about Next.js, take a look at the following resources:
+Ensure **Tesseract OCR** is installed on your system:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+* **Windows:** Install from [UB-Mannheim Tesseract Wiki](https://www.google.com/search?q=https://github.com/UB-Mannheim/tesseract/wiki) and set `TESSERACT_CMD` in your `.env` file.
+* **Ubuntu/Debian:** `sudo apt install tesseract-ocr`
+* **macOS:** `brew install tesseract`
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Running the Application
 
-## Deploy on Vercel
+Initialize the database, generate sample compliance documents, and seed demo data:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```bash
+python scripts/make_samples.py
+flask --app run seed
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```
+
+Then, run the development server:
+
+```bash
+flask --app run run
+
+```
+
+Open [http://127.0.0.1:5000](https://www.google.com/search?q=http://127.0.0.1:5000) with your browser to explore the marketplace and automated verification engine.
+
+## Demo Accounts (Password: `Password@123`)
+
+* **Admin:** `admin@demo.in`
+* **Wholesaler:** `wholesaler@demo.in`
+* **Dealer:** `dealer@demo.in`
+* **Pending Dealer:** `pending@demo.in`
